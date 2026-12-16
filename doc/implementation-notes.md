@@ -11,16 +11,19 @@ fusing the original `EFDSimulation` + `System` + ordered "laws/propagators" into
 ```
 src/
   main.ts, brand.ts, splash.ts, assert.ts, init.ts
-  ElectricFieldOfDreamsColors.ts, ElectricFieldOfDreamsNamespace.ts
+  ElectricFieldOfDreamsColors.ts, ElectricFieldOfDreamsConstants.ts, ElectricFieldOfDreamsNamespace.ts
+  common/
+    ElectricFieldOfDreamsButtonOptions.ts, ElectricFieldOfDreamsPanel.ts, TimeModel.ts
   i18n/StringManager.ts, strings_*.json
-  preferences/                                          fieldLatticeWidth query param
+  preferences/
+    ElectricFieldOfDreamsPreferencesModel.ts, ElectricFieldOfDreamsPreferencesNode.ts,
+    electricFieldOfDreamsQueryParameters.ts  (?fieldLatticeWidth, integer 1–30, default 6)
   electric-field-of-dreams/
     ElectricFieldOfDreamsScreen.ts
     model/
       ElectricFieldOfDreamsModel.ts     TModel: six-law step chain, particle array
       Particle.ts                       q, m, kinematics, isDraggingProperty
       ChargeFieldCalculator.ts          lattice field sampling (visualization only)
-      ElectricFieldOfDreamsConstants.ts
     view/
       ElectricFieldOfDreamsScreenView.ts
       FieldGridNode.ts                  arrow lattice from getFieldAt
@@ -49,7 +52,7 @@ Data flows Model → View through AXON `Property` objects and `particles` `Obser
 - **Fixed timestep accumulator.** `FRAME_DURATION` = 35 ms wall-clock; `DT_PER_FRAME` = 0.15 model
   seconds per slice; `MAX_CATCHUP_STEPS` = 5. Step button → `stepOnce()`.
 - **Y-down model space.** `ModelViewTransform2` with non-inverted Y (+y is down), matching PhET.
-- **Nested constants.** `src/ElectricFieldOfDreamsConstants.ts`.
+- **Root constants.** `src/ElectricFieldOfDreamsConstants.ts`.
 
 ## View components
 
@@ -59,10 +62,8 @@ Data flows Model → View through AXON `Property` objects and `particles` `Obser
   frame; density slider increases cost.
 - **ParticleNode** — drag listener sets `isDraggingProperty`; release re-enables integration.
 - **ExternalFieldControlPanel** — draggable arrow sets `externalFieldProperty` magnitude and
-  direction.
+  direction (themed via `ElectricFieldOfDreamsColors`).
 - **ParticleControlPanel** — add/remove, charge sign, light/heavy mass.
-
-Knob stroke in `ExternalFieldControlPanel` uses hardcoded `rgba(0,0,0,0.4)` (decorative carve-out).
 
 ## Disposal conventions
 
@@ -72,13 +73,20 @@ session. Unlink `ObservableArray` listeners if the screen lifecycle ever changes
 
 ## Testing
 
-`npm test` (vitest):
+Requires Node 26 (`engines.node` / `devEngines.runtime`). `npm test` (vitest, `--expose-gc`):
 
 - `tests/electric-field-of-dreams/model/ElectricFieldOfDreamsModel.test.ts` — construction,
   reset clears particles, paused model does not integrate
-- `tests/memory-leak.test.ts` — WeakRef/GC regression suite
+- `tests/electric-field-of-dreams/view/ParticleNode.test.ts` — particle node interactions and rendering
+- `tests/memory-leak.test.ts` — WeakRef/GC regression suite covering `ElectricFieldOfDreamsModel`,
+  `TimeModel`, `FieldGridNode`, and `ParticleNode` add/remove cycles against a live model (with
+  `expectNoListenerGrowth` checks on particle and a11y string Properties)
 
-CI gate: `npm run lint && npm run check && npm run build`.
+Additional suites: `npm run check:architecture`, `npm run check:unused`, `npm run test:soak`
+(`tests/soak/headless.soak.ts`, `tests/soak/browser.spec.ts`), and `npm run test:fuzz` /
+`npm run test:fuzz:quick` (`tests/fuzz/fuzz.spec.ts`).
+
+CI gate: `npm run lint && npm run check && npm run check:architecture && npm run build && npm test`.
 
 ## Multi-screen simulations
 
