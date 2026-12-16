@@ -41,6 +41,11 @@
       "playPauseEnd": "Pause",
       "stepForward": "Avancer d'un pas",
       "resetAll": "Tout réinitialiser"
+    },
+    "responses": {
+      "chargeCount": "{{count}} charges dans le champ.",
+      "externalFieldUpdated": "Champ externe mis à jour.",
+      "fieldDensityChanged": "Densité du champ réglée à {{density}} flèches par axe."
     }
   },
   "preferences": {

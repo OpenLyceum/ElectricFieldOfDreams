@@ -41,6 +41,11 @@
       "playPauseEnd": "Pause",
       "stepForward": "Step forward",
       "resetAll": "Reset All"
+    },
+    "responses": {
+      "chargeCount": "{{count}} charges in the field.",
+      "externalFieldUpdated": "External field updated.",
+      "fieldDensityChanged": "Field density set to {{density}} arrows per axis."
     }
   },
   "preferences": {

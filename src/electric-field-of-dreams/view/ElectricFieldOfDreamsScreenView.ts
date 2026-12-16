@@ -10,12 +10,13 @@
 import { DerivedProperty } from "scenerystack/axon";
 import { Dimension2, roundSymmetric, Vector2 } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
-import { ModelViewTransform2 } from "scenerystack/phetcommon";
+import { ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node } from "scenerystack/scenery";
 import { NumberControl, PhetFont, PlayPauseButton, ResetAllButton, StepForwardButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import type { Panel } from "scenerystack/sun";
 import type { Tandem } from "scenerystack/tandem";
+import { Utterance } from "scenerystack/utterance-queue";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/ElectricFieldOfDreamsButtonOptions.js";
 import { ElectricFieldOfDreamsPanel } from "../../common/ElectricFieldOfDreamsPanel.js";
 import ElectricFieldOfDreamsColors from "../../ElectricFieldOfDreamsColors.js";
@@ -114,6 +115,11 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
 
     // ── Bottom play/step controls ────────────────────────────────────────────
     const a11y = StringManager.getInstance().getA11yStrings();
+    const chargeCountUtterance = new Utterance();
+    model.particles.lengthProperty.lazyLink((count) => {
+      chargeCountUtterance.alert = StringUtils.fillIn(a11y.responses.chargeCountStringProperty.value, { count });
+      this.addAccessibleContextResponse(chargeCountUtterance);
+    });
     const playPauseButton = new PlayPauseButton(model.timer.isPlayingProperty, {
       radius: 22,
       startPlayingAccessibleName: a11y.controls.playPauseStartStringProperty,
@@ -195,7 +201,14 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
       {
         titleNodeOptions: { font, fill: ElectricFieldOfDreamsColors.foregroundColorProperty },
         numberDisplayOptions: { textOptions: { font }, decimalPlaces: 0 },
-        sliderOptions: { trackSize: new Dimension2(120, 3), constrainValue: (value: number) => roundSymmetric(value) },
+        sliderOptions: {
+          trackSize: new Dimension2(120, 3),
+          constrainValue: (value: number) => roundSymmetric(value),
+          pdomCreateContextResponseAlert: () =>
+            StringUtils.fillIn(a11y.responses.fieldDensityChangedStringProperty.value, {
+              density: model.fieldLatticeWidthProperty.value,
+            }),
+        },
         delta: 1,
         accessibleName: a11y.controls.fieldDensityStringProperty,
         accessibleHelpText: a11y.controls.fieldDensityHelpStringProperty,

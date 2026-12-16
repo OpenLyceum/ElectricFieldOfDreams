@@ -13,6 +13,7 @@ import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, Rectangle, RichDragListener, Text, VBox } from "scenerystack/scenery";
 import { ArrowNode, PhetFont } from "scenerystack/scenery-phet";
+import { Utterance } from "scenerystack/utterance-queue";
 import { ElectricFieldOfDreamsPanel } from "../../common/ElectricFieldOfDreamsPanel.js";
 import ElectricFieldOfDreamsColors from "../../ElectricFieldOfDreamsColors.js";
 import { PANEL_X_MARGIN } from "../../ElectricFieldOfDreamsConstants.js";
@@ -109,11 +110,15 @@ export class ExternalFieldControlPanel extends ElectricFieldOfDreamsPanel {
       );
     };
 
+    const externalFieldUtterance = new Utterance({
+      alert: a11y.responses.externalFieldUpdatedStringProperty,
+    });
     const beginFieldDrag = (): void => {
       isDragging = true;
     };
     const endFieldDrag = (): void => {
       isDragging = false;
+      pad.addAccessibleContextResponse(externalFieldUtterance);
     };
     // Points the field at the pointer, clamped to the pad.
     const moveTipToPointer = (pointerPoint: Vector2): void => {
