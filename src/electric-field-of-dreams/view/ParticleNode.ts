@@ -7,6 +7,7 @@
  */
 
 import { Dimension2, Vector2 } from "scenerystack/dot";
+import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, RichDragListener } from "scenerystack/scenery";
 import { MinusNode, PlusNode } from "scenerystack/scenery-phet";
@@ -40,6 +41,7 @@ export class ParticleNode extends Node {
 
     const radius = modelViewTransform.modelToViewDeltaX(Constants.PARTICLE_RADIUS);
 
+    this.focusHighlight = Shape.circle(0, 0, radius + 5);
     const circle = new Circle(radius, {
       fill: ElectricFieldOfDreamsColors.particleFillProperty,
       stroke: ElectricFieldOfDreamsColors.particleStrokeProperty,
