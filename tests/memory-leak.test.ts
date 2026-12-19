@@ -64,7 +64,7 @@ const liveTransform = ModelViewTransform2.createSinglePointScaleInvertedYMapping
 );
 const positiveParticle = liveModel.addParticle(1, 1);
 const negativeParticle = liveModel.addParticle(-1, 1);
-const a11yControls = StringManager.getInstance().getA11yStrings().controls;
+const a11yControls = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings().controls;
 
 const particleNodeDependencies = (particle: Particle): readonly object[] => [
   particle.positionProperty,

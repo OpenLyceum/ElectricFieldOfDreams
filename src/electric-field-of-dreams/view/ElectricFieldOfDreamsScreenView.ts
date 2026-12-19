@@ -114,7 +114,7 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
     model.particles.elementRemovedEmitter.addListener(removeParticleNode);
 
     // ── Bottom play/step controls ────────────────────────────────────────────
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
     const chargeCountUtterance = new Utterance();
     model.particles.lengthProperty.lazyLink((count) => {
       chargeCountUtterance.alert = StringUtils.fillIn(a11y.responses.chargeCountStringProperty.value, { count });
@@ -192,7 +192,7 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
 
   private static createFieldDensityPanel(model: ElectricFieldOfDreamsModel): Panel {
     const strings = StringManager.getInstance().getFieldDensityStrings();
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
     const font = new PhetFont(13);
     const control = new NumberControl(
       strings.titleStringProperty,

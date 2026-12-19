@@ -13,39 +13,41 @@
     "title": "Densidad del campo"
   },
   "a11y": {
-    "screenSummary": {
-      "playArea": "El área de juego es una región de campo donde se pueden colocar y arrastrar cargas positivas y negativas. Las flechas muestran el campo eléctrico, que las cargas y un campo externo uniforme ajustable conforman juntos.",
-      "controlArea": "Los controles agregan o quitan cargas, ajustan la dirección y la magnitud del campo externo, ajustan la densidad de las flechas de campo, y reproducen, pausan o avanzan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
-      "interactionHint": "Agrega cargas y arrástralas, o ajusta el campo externo, para ver cómo cambia el campo eléctrico."
-    },
-    "currentDetails": "Hay {{count}} cargas en el campo. La simulación está {{state}}.",
-    "playingLabel": "en marcha",
-    "pausedLabel": "en pausa",
-    "controls": {
-      "positiveCharge": "Carga positiva",
-      "negativeCharge": "Carga negativa",
-      "chargeSelector": "Signo de la carga",
-      "massSelector": "Masa",
-      "lightMass": "Masa ligera",
-      "heavyMass": "Masa pesada",
-      "addCharge": "Añadir carga",
-      "removeCharge": "Quitar carga",
-      "particleHelp": "Arrastra para mover esta carga por la región del campo.",
-      "particlePanel": "Controles de partículas",
-      "particlePanelHelp": "Elige la carga y la masa, luego añade o quita una carga.",
-      "externalField": "Dirección y magnitud del campo externo",
-      "externalFieldHelp": "Arrastra dentro del panel para ajustar el campo externo uniforme.",
-      "fieldDensity": "Densidad del campo",
-      "fieldDensityHelp": "Ajusta cuántas flechas de campo se muestran.",
-      "playPauseStart": "Reproducir",
-      "playPauseEnd": "Pausa",
-      "stepForward": "Avanzar un paso",
-      "resetAll": "Restablecer todo"
-    },
-    "responses": {
-      "chargeCount": "{{count}} cargas en el campo.",
-      "externalFieldUpdated": "Campo externo actualizado.",
-      "fieldDensityChanged": "Densidad del campo ajustada a {{density}} flechas por eje."
+    "electricFieldOfDreams": {
+      "screenSummary": {
+        "playArea": "El área de juego es una región de campo donde se pueden colocar y arrastrar cargas positivas y negativas. Las flechas muestran el campo eléctrico, que las cargas y un campo externo uniforme ajustable conforman juntos.",
+        "controlArea": "Los controles agregan o quitan cargas, ajustan la dirección y la magnitud del campo externo, ajustan la densidad de las flechas de campo, y reproducen, pausan o avanzan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
+        "interactionHint": "Agrega cargas y arrástralas, o ajusta el campo externo, para ver cómo cambia el campo eléctrico."
+      },
+      "currentDetails": "Hay {{count}} cargas en el campo. La simulación está {{state}}.",
+      "playingLabel": "en marcha",
+      "pausedLabel": "en pausa",
+      "controls": {
+        "positiveCharge": "Carga positiva",
+        "negativeCharge": "Carga negativa",
+        "chargeSelector": "Signo de la carga",
+        "massSelector": "Masa",
+        "lightMass": "Masa ligera",
+        "heavyMass": "Masa pesada",
+        "addCharge": "Añadir carga",
+        "removeCharge": "Quitar carga",
+        "particleHelp": "Arrastra para mover esta carga por la región del campo.",
+        "particlePanel": "Controles de partículas",
+        "particlePanelHelp": "Elige la carga y la masa, luego añade o quita una carga.",
+        "externalField": "Dirección y magnitud del campo externo",
+        "externalFieldHelp": "Arrastra dentro del panel para ajustar el campo externo uniforme.",
+        "fieldDensity": "Densidad del campo",
+        "fieldDensityHelp": "Ajusta cuántas flechas de campo se muestran.",
+        "playPauseStart": "Reproducir",
+        "playPauseEnd": "Pausa",
+        "stepForward": "Avanzar un paso",
+        "resetAll": "Restablecer todo"
+      },
+      "responses": {
+        "chargeCount": "{{count}} cargas en el campo.",
+        "externalFieldUpdated": "Campo externo actualizado.",
+        "fieldDensityChanged": "Densidad del campo ajustada a {{density}} flechas por eje."
+      }
     }
   },
   "preferences": {

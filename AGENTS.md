@@ -45,7 +45,7 @@ Follows the shared [OpenLyceum accessibility convention](https://github.com/Open
 `ElectricFieldOfDreamsScreenView` registers `ElectricFieldOfDreamsScreenSummaryContent` (live
 current-details: charge count + play state) via the `screenSummaryContent` super-option, and
 orders the PDOM through a wrapper `Node`. A11y strings live under the top-level `a11y` key in each
-locale JSON, via `StringManager.getA11yStrings()`.
+locale JSON, via `StringManager.getElectricFieldOfDreamsA11yStrings()`.
 
 ## Compliance carve-outs
 

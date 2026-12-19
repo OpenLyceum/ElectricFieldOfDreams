@@ -42,7 +42,7 @@ export class ExternalFieldControlPanel extends ElectricFieldOfDreamsPanel {
 
   public constructor(model: ElectricFieldOfDreamsModel, modelViewTransform: ModelViewTransform2) {
     const strings = StringManager.getInstance().getExternalFieldStrings();
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
 
     const header = new Text(strings.titleStringProperty, {
       font: new PhetFont({ size: TITLE_FONT_SIZE, weight: "bold" }),

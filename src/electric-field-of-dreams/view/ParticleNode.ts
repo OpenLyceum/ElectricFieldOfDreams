@@ -28,7 +28,7 @@ export class ParticleNode extends Node {
   public readonly particle: Particle;
 
   public constructor(particle: Particle, model: ElectricFieldOfDreamsModel, modelViewTransform: ModelViewTransform2) {
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
     super({
       cursor: "pointer",
       tagName: "div",

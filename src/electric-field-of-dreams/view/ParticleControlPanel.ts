@@ -70,7 +70,7 @@ export class ParticleControlPanel extends ElectricFieldOfDreamsPanel {
 
   public constructor(model: ElectricFieldOfDreamsModel) {
     const strings = StringManager.getInstance().getParticleStrings();
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
 
     const header = new Text(strings.titleStringProperty, {
       font: new PhetFont({ size: TITLE_FONT_SIZE, weight: "bold" }),

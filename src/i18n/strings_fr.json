@@ -13,39 +13,41 @@
     "title": "Densité du champ"
   },
   "a11y": {
-    "screenSummary": {
-      "playArea": "La zone de jeu est une région de champ où des charges positives et négatives peuvent être placées et déplacées. Des flèches montrent le champ électrique, que les charges et un champ externe uniforme ajustable façonnent ensemble.",
-      "controlArea": "Les commandes ajoutent ou retirent des charges, règlent la direction et l'intensité du champ externe, ajustent la densité des flèches de champ, et lisent, mettent en pause ou avancent la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
-      "interactionHint": "Ajoutez des charges et déplacez-les, ou ajustez le champ externe, pour voir comment le champ électrique change."
-    },
-    "currentDetails": "Il y a {{count}} charges dans le champ. La simulation est {{state}}.",
-    "playingLabel": "en cours",
-    "pausedLabel": "en pause",
-    "controls": {
-      "positiveCharge": "Charge positive",
-      "negativeCharge": "Charge négative",
-      "chargeSelector": "Signe de la charge",
-      "massSelector": "Masse",
-      "lightMass": "Masse légère",
-      "heavyMass": "Masse lourde",
-      "addCharge": "Ajouter une charge",
-      "removeCharge": "Retirer une charge",
-      "particleHelp": "Faites glisser pour déplacer cette charge dans la région du champ.",
-      "particlePanel": "Commandes des particules",
-      "particlePanelHelp": "Choisissez la charge et la masse, puis ajoutez ou retirez une charge.",
-      "externalField": "Direction et intensité du champ externe",
-      "externalFieldHelp": "Faites glisser dans la zone pour régler le champ externe uniforme.",
-      "fieldDensity": "Densité du champ",
-      "fieldDensityHelp": "Ajustez le nombre de flèches de champ affichées.",
-      "playPauseStart": "Lecture",
-      "playPauseEnd": "Pause",
-      "stepForward": "Avancer d'un pas",
-      "resetAll": "Tout réinitialiser"
-    },
-    "responses": {
-      "chargeCount": "{{count}} charges dans le champ.",
-      "externalFieldUpdated": "Champ externe mis à jour.",
-      "fieldDensityChanged": "Densité du champ réglée à {{density}} flèches par axe."
+    "electricFieldOfDreams": {
+      "screenSummary": {
+        "playArea": "La zone de jeu est une région de champ où des charges positives et négatives peuvent être placées et déplacées. Des flèches montrent le champ électrique, que les charges et un champ externe uniforme ajustable façonnent ensemble.",
+        "controlArea": "Les commandes ajoutent ou retirent des charges, règlent la direction et l'intensité du champ externe, ajustent la densité des flèches de champ, et lisent, mettent en pause ou avancent la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
+        "interactionHint": "Ajoutez des charges et déplacez-les, ou ajustez le champ externe, pour voir comment le champ électrique change."
+      },
+      "currentDetails": "Il y a {{count}} charges dans le champ. La simulation est {{state}}.",
+      "playingLabel": "en cours",
+      "pausedLabel": "en pause",
+      "controls": {
+        "positiveCharge": "Charge positive",
+        "negativeCharge": "Charge négative",
+        "chargeSelector": "Signe de la charge",
+        "massSelector": "Masse",
+        "lightMass": "Masse légère",
+        "heavyMass": "Masse lourde",
+        "addCharge": "Ajouter une charge",
+        "removeCharge": "Retirer une charge",
+        "particleHelp": "Faites glisser pour déplacer cette charge dans la région du champ.",
+        "particlePanel": "Commandes des particules",
+        "particlePanelHelp": "Choisissez la charge et la masse, puis ajoutez ou retirez une charge.",
+        "externalField": "Direction et intensité du champ externe",
+        "externalFieldHelp": "Faites glisser dans la zone pour régler le champ externe uniforme.",
+        "fieldDensity": "Densité du champ",
+        "fieldDensityHelp": "Ajustez le nombre de flèches de champ affichées.",
+        "playPauseStart": "Lecture",
+        "playPauseEnd": "Pause",
+        "stepForward": "Avancer d'un pas",
+        "resetAll": "Tout réinitialiser"
+      },
+      "responses": {
+        "chargeCount": "{{count}} charges dans le champ.",
+        "externalFieldUpdated": "Champ externe mis à jour.",
+        "fieldDensityChanged": "Densité du champ réglée à {{density}} flèches par axe."
+      }
     }
   },
   "preferences": {

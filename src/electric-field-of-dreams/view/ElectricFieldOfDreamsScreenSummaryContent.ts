@@ -17,7 +17,7 @@ import type { ElectricFieldOfDreamsModel } from "../model/ElectricFieldOfDreamsM
 
 export class ElectricFieldOfDreamsScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: ElectricFieldOfDreamsModel) {
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
 
     const currentDetailsProperty = new DerivedProperty(
       [

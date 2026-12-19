@@ -13,39 +13,41 @@
     "title": "Field Density"
   },
   "a11y": {
-    "screenSummary": {
-      "playArea": "The play area is a field region where positive and negative charges can be placed and dragged. Arrows show the electric field, which the charges and an adjustable uniform external field shape together.",
-      "controlArea": "The controls add or remove charges, set the external field's direction and magnitude, adjust the field-arrow density, and play, pause, or step the simulation. A Reset All button returns the simulation to its starting state.",
-      "interactionHint": "Add charges and drag them around, or adjust the external field, to see how the electric field changes."
-    },
-    "currentDetails": "There are {{count}} charges in the field. The simulation is {{state}}.",
-    "playingLabel": "playing",
-    "pausedLabel": "paused",
-    "controls": {
-      "positiveCharge": "Positive charge",
-      "negativeCharge": "Negative charge",
-      "chargeSelector": "Charge sign",
-      "massSelector": "Mass",
-      "lightMass": "Light mass",
-      "heavyMass": "Heavy mass",
-      "addCharge": "Add charge",
-      "removeCharge": "Remove charge",
-      "particleHelp": "Drag to move this charge around the field region.",
-      "particlePanel": "Particle controls",
-      "particlePanelHelp": "Choose charge and mass, then add or remove a charge.",
-      "externalField": "External field direction and magnitude",
-      "externalFieldHelp": "Drag within the pad to set the uniform external field.",
-      "fieldDensity": "Field density",
-      "fieldDensityHelp": "Adjust how many field arrows are shown.",
-      "playPauseStart": "Play",
-      "playPauseEnd": "Pause",
-      "stepForward": "Step forward",
-      "resetAll": "Reset All"
-    },
-    "responses": {
-      "chargeCount": "{{count}} charges in the field.",
-      "externalFieldUpdated": "External field updated.",
-      "fieldDensityChanged": "Field density set to {{density}} arrows per axis."
+    "electricFieldOfDreams": {
+      "screenSummary": {
+        "playArea": "The play area is a field region where positive and negative charges can be placed and dragged. Arrows show the electric field, which the charges and an adjustable uniform external field shape together.",
+        "controlArea": "The controls add or remove charges, set the external field's direction and magnitude, adjust the field-arrow density, and play, pause, or step the simulation. A Reset All button returns the simulation to its starting state.",
+        "interactionHint": "Add charges and drag them around, or adjust the external field, to see how the electric field changes."
+      },
+      "currentDetails": "There are {{count}} charges in the field. The simulation is {{state}}.",
+      "playingLabel": "playing",
+      "pausedLabel": "paused",
+      "controls": {
+        "positiveCharge": "Positive charge",
+        "negativeCharge": "Negative charge",
+        "chargeSelector": "Charge sign",
+        "massSelector": "Mass",
+        "lightMass": "Light mass",
+        "heavyMass": "Heavy mass",
+        "addCharge": "Add charge",
+        "removeCharge": "Remove charge",
+        "particleHelp": "Drag to move this charge around the field region.",
+        "particlePanel": "Particle controls",
+        "particlePanelHelp": "Choose charge and mass, then add or remove a charge.",
+        "externalField": "External field direction and magnitude",
+        "externalFieldHelp": "Drag within the pad to set the uniform external field.",
+        "fieldDensity": "Field density",
+        "fieldDensityHelp": "Adjust how many field arrows are shown.",
+        "playPauseStart": "Play",
+        "playPauseEnd": "Pause",
+        "stepForward": "Step forward",
+        "resetAll": "Reset All"
+      },
+      "responses": {
+        "chargeCount": "{{count}} charges in the field.",
+        "externalFieldUpdated": "External field updated.",
+        "fieldDensityChanged": "Field density set to {{density}} arrows per axis."
+      }
     }
   },
   "preferences": {
