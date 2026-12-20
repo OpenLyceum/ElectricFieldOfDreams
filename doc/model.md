@@ -1,86 +1,62 @@
-# Model - Electric Field of Dreams
+# Electric Field of Dreams — Model
 
-This document describes the model (the underlying physics, math, and behavior) for the simulation,
-in terms appropriate for an educator. It is the companion to
-[implementation-notes.md](./implementation-notes.md), which targets developers.
+See the [implementation notes](implementation-notes.md) for timing, sampling and drag behaviour.
 
 ## Overview
 
-The simulation lets students place **positive and negative point charges** in a box and watch them
-interact through the **Coulomb force**, while a grid of arrows visualizes the **electric field**.
-A uniform **external field** (direction and magnitude set by a draggable arrow control) can be
-superposed, so students explore how charges respond to each other and to an applied field, and how
-individual source fields add vectorially.
-
-Key ideas a student should take away:
-
-- Like charges repel and opposite charges attract, with force strength falling off with separation.
-- The field at any point is the **vector sum** of contributions from every charge plus the
-  external field (**superposition**).
-- Heavier particles accelerate more slowly under the same force; dragging a particle pauses its
-  motion but it still acts as a field source for the others.
+The box starts empty and running, with no external field. Choose a sign and mass, then add
+a particle at rest at a random position. Remove takes the most recently added particle.
+Students can drag a charge, set a uniform external field with the arrow pad, pause and
+step through the motion, and vary the density of the field arrows independently of the forces.
 
 ## Quantities and units
 
-The model uses **scaled simulation units** (a 300 × 300 play box) tuned for on-screen behavior,
-not laboratory SI calibration.
+All quantities use scaled simulation units. The square runs from 50 to 350 along both
+axes, with positive y downward.
 
-| Quantity | Symbol | Notes |
-|---|---|---|
-| Charge | q | ±1 per particle (sign selectable) |
-| Mass | m | Light (1) or heavy (5) — sets inertia |
-| Position / velocity | **r**, **v** | 2-D per particle |
-| Inter-particle force | **F** | Coulomb law between pairs |
-| External field | **E**_ext | Uniform, user-set vector |
-| Total field (display) | **E** | Sampled on an adjustable arrow lattice |
+| Quantity | Setting |
+|---|---|
+| Charge q | +1 initially, or −1 |
+| Mass m | Light (1) initially, or heavy (5) |
+| Lattice size | 1–30 samples per axis, initially 6 unless configured |
+| Speed limit | 100 distance units per model second |
+| Time step Δt | 0.15 model seconds |
 
-Model coordinates use **y increasing downward** on screen ("north" is smaller y).
+## Forces and motion
 
-## Governing equations
+For displacement **r** from source j to target i, the pair force on i is
+**F**ᵢⱼ = 100000 qᵢqⱼ **r** / |**r**|³. Like charges repel and unlike charges attract.
+The model skips self-force and gives exactly coincident particles zero pair force.
+It sums all pair forces and qᵢ **E**ₑₓₜ, then divides by mᵢ.
 
-**Coulomb force** between two point charges (magnitude, along the line joining them):
+Each step first corrects particles beyond the walls and computes acceleration. The
+velocity update precedes the position update (semi-implicit Euler).
 
-```
-|F| = k · |q₁ q₂| / r²     (like charges repel, opposites attract)
-```
-
-In the simulation the pairwise force is implemented with a direction from target toward source and
-a signed magnitude proportional to q₁ q₂ / r³, equivalent to the usual inverse-square law.
-
-**Force on a charge in a field:**
-
-```
-F = q · E        →        a = F / m
+```text
+v′ = v + a Δt      (rescale to speed 100 if faster)
+x′ = x + v′ Δt
 ```
 
-**Superposition** — field arrows at each lattice point:
+Dragging prescribes the particle's position while retaining its velocity for release.
+It still acts as a source for the moving particles.
 
-```
-E_total = Σ E_particle + E_ext
-```
+## Reading the arrows
 
-Each particle's contribution follows a 1/r² falloff from that charge (visualization uses a
-slightly larger constant than the force law for clearer arrows).
-
-**Motion** — explicit Euler integration each fixed step: reset acceleration → wall bounces →
-apply external field → sum Coulomb forces → update velocity (speed-capped) → update position.
-
-While a particle is **dragged**, it does not integrate (velocity frozen) but still exerts Coulomb
-forces on other particles.
+For each lattice centre, the contribution from a charge is 120000 q **r** / |**r**|³,
+where **r** now points to the sample. Each contribution is capped separately at length
+25 before summation. A charge exactly on the sample contributes zero there. The
+external field is added after summation. Small arrows appear as dots. The different
+constant and per-source cap mean that even the drawn direction can differ from the
+force direction on a positive test charge.
 
 ## Simplifications and assumptions
 
-- **2-D, non-relativistic point charges** — no magnetic forces, radiation, or charge transfer.
-- **Scaled constants** — `k` values are chosen for lively motion in the box, not Coulomb's constant
-  in SI units.
-- **Perfectly uniform external field** across the entire play area.
-- **Wall bounces** — inelastic reflection keeps particles inside the box (with a deliberate
-  east-wall velocity quirk carried from the PhET original).
-- **No air drag** beyond the velocity cap applied each step.
+The motion is planar. There are no collisions between the drawn disks, magnetic forces,
+radiation or drag. Wall crossings are detected at the next step. The normal velocity
+turns inward with unchanged magnitude except at the right wall, which adds 1.2 to
+the inward speed before further acceleration and limiting. Neither this rule nor
+the speed cap conserves energy.
 
 ## References
 
-- Coulomb's law, electric field, and superposition, introductory E&M (e.g. Griffiths, *Introduction
-  to Electrodynamics*, Ch. 2; Young & Freedman, *University Physics*, Ch. 21).
-- PhET Interactive Simulations, [*Electric Field of Dreams*](https://phet.colorado.edu/en/simulations/electric-field-of-dreams)
-  (University of Colorado) — original Java simulation this port reimplements.
+- PhET Interactive Simulations, [Electric Field of Dreams](https://phet.colorado.edu/en/simulations/electric-field-of-dreams), for the sequence of motion rules and display constants.
