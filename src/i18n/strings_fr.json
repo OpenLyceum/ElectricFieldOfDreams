@@ -10,7 +10,8 @@
     "title": "Champ externe"
   },
   "fieldDensity": {
-    "title": "Densité du champ"
+    "title": "Densité du champ",
+    "arrowsNote": "Les flèches près des charges sont plafonnées : elles peuvent ne pas correspondre à la force sur une charge à cet endroit."
   },
   "a11y": {
     "electricFieldOfDreams": {
@@ -19,7 +20,7 @@
         "controlArea": "Les commandes ajoutent ou retirent des charges, règlent la direction et l'intensité du champ externe, ajustent la densité des flèches de champ, et lisent, mettent en pause ou avancent la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
         "interactionHint": "Ajoutez des charges et déplacez-les, ou ajustez le champ externe, pour voir comment le champ électrique change."
       },
-      "currentDetails": "Il y a {{count}} charges dans le champ. La simulation est {{state}}.",
+      "currentDetails": "{{charges}} {{externalField}} La simulation est {{state}}.",
       "playingLabel": "en cours",
       "pausedLabel": "en pause",
       "controls": {
@@ -31,6 +32,9 @@
         "heavyMass": "Masse lourde",
         "addCharge": "Ajouter une charge",
         "removeCharge": "Retirer une charge",
+        "chargeName": "{{charge}} {{number}}, {{mass}}",
+        "chargeNameLightMass": "masse légère",
+        "chargeNameHeavyMass": "masse lourde",
         "particleHelp": "Faites glisser pour déplacer cette charge dans la région du champ.",
         "particlePanel": "Commandes des particules",
         "particlePanelHelp": "Choisissez la charge et la masse, puis ajoutez ou retirez une charge.",
@@ -43,15 +47,22 @@
         "stepForward": "Avancer d'un pas",
         "resetAll": "Tout réinitialiser"
       },
+      "descriptions": {
+        "noCharges": "Il n'y a aucune charge dans le champ.",
+        "onePositiveCharge": "Il y a 1 charge positive dans le champ.",
+        "oneNegativeCharge": "Il y a 1 charge négative dans le champ.",
+        "manyCharges": "Il y a {{count}} charges dans le champ. Positives : {{positive}}. Négatives : {{negative}}.",
+        "noExternalField": "Il n'y a pas de champ externe.",
+        "externalField": "Le champ externe a une intensité de {{strength}} et pointe à {{angle}}° dans le sens antihoraire depuis la droite.",
+        "chargePosition": "{{charge}} : {{x}} % depuis la gauche, {{y}} % depuis le haut."
+      },
       "responses": {
-        "chargeCount": "{{count}} charges dans le champ.",
-        "externalFieldUpdated": "Champ externe mis à jour.",
         "fieldDensityChanged": "Densité du champ réglée à {{density}} flèches par axe."
       }
     }
   },
   "preferences": {
     "title": "Simulation",
-    "fieldLatticeWidth": "Densité du champ"
+    "fieldLatticeWidth": "Densité initiale du champ"
   }
 }

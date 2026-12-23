@@ -19,6 +19,7 @@ import ElectricFieldOfDreamsColors from "../../ElectricFieldOfDreamsColors.js";
 import { PANEL_X_MARGIN } from "../../ElectricFieldOfDreamsConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { ElectricFieldOfDreamsModel } from "../model/ElectricFieldOfDreamsModel.js";
+import { describeExternalField } from "./fieldDescriptions.js";
 
 // Side length (view pixels) of the square drag-pad.
 const PAD_SIZE = 170;
@@ -110,14 +111,13 @@ export class ExternalFieldControlPanel extends ElectricFieldOfDreamsPanel {
       );
     };
 
-    const externalFieldUtterance = new Utterance({
-      alert: a11y.responses.externalFieldUpdatedStringProperty,
-    });
+    const externalFieldUtterance = new Utterance();
     const beginFieldDrag = (): void => {
       isDragging = true;
     };
     const endFieldDrag = (): void => {
       isDragging = false;
+      externalFieldUtterance.alert = describeExternalField(model.externalFieldProperty.value);
       pad.addAccessibleContextResponse(externalFieldUtterance);
     };
     // Points the field at the pointer, clamped to the pad.

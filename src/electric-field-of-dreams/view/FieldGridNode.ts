@@ -7,11 +7,15 @@
  * so the whole grid is painted in immediate mode each frame, matching the original
  * PIXI Graphics approach and staying fast even at the maximum density (30 × 30).
  *
+ * Arrows are clipped to the canvas bounds, because neither the summed field nor the
+ * external field is limited to MAX_ARROW_LENGTH.
+ *
  * Ported from `views/electric-field.js`.
  */
 
 import type { Bounds2 } from "scenerystack/dot";
 import { roundSymmetric } from "scenerystack/dot";
+import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { CanvasNode } from "scenerystack/scenery";
 import ElectricFieldOfDreamsColors from "../../ElectricFieldOfDreamsColors.js";
@@ -29,7 +33,7 @@ export class FieldGridNode extends CanvasNode {
     modelViewTransform: ModelViewTransform2,
     canvasBounds: Bounds2,
   ) {
-    super({ canvasBounds });
+    super({ canvasBounds, clipArea: Shape.bounds(canvasBounds) });
     this.model = model;
     this.modelViewTransform = modelViewTransform;
 

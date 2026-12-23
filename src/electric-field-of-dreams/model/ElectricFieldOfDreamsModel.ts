@@ -31,8 +31,8 @@ export class ElectricFieldOfDreamsModel implements TModel {
   // The uniform external field, set by the External Field control (model units).
   public readonly externalFieldProperty = new Vector2Property(new Vector2(0, 0));
 
-  // Number of arrows along each axis of the field-visualization lattice. Follows
-  // the Preferences "Field Density" setting live when preferences are given.
+  // Number of arrows along each axis of the field-visualization lattice. The
+  // Preferences "Starting Field Density" sets its starting value, which Reset All restores.
   public readonly fieldLatticeWidthProperty = new NumberProperty(
     electricFieldOfDreamsQueryParameters.fieldLatticeWidth,
     { range: Constants.DISCRETENESS_RANGE, numberType: "Integer" },
@@ -62,7 +62,8 @@ export class ElectricFieldOfDreamsModel implements TModel {
   public constructor(preferences?: ElectricFieldOfDreamsPreferencesModel) {
     this.preferences = preferences;
 
-    // Both live as long as the sim, so the link is never removed.
+    // The preference is a starting value: changing it applies at once, but the screen slider does
+    // not write back to it. Both live as long as the sim, so the link is never removed.
     preferences?.fieldLatticeWidthProperty.link((width) => {
       this.fieldLatticeWidthProperty.value = width;
     });
@@ -108,6 +109,10 @@ export class ElectricFieldOfDreamsModel implements TModel {
     }
     for (const p of active) {
       p.updatePositionFromVelocity(dt);
+      // Reflect now instead of at the next slice, so no particle is displayed past a wall. The
+      // next slice would have made the same correction before using the position, so the motion
+      // is unchanged.
+      this.bounceOffWalls(p);
     }
   }
 
@@ -200,7 +205,8 @@ export class ElectricFieldOfDreamsModel implements TModel {
       dotRandom.nextDoubleBetween(this.minX, this.minX + this.width),
       dotRandom.nextDoubleBetween(this.minY, this.minY + this.height),
     );
-    const particle = new Particle(charge, mass, position);
+    // Only the newest particle can be removed, so the numbers stay unique and gap-free.
+    const particle = new Particle(charge, mass, position, this.particles.length + 1);
     this.particles.push(particle);
     return particle;
   }

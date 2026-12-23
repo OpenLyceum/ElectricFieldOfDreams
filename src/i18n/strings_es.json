@@ -10,7 +10,8 @@
     "title": "Campo externo"
   },
   "fieldDensity": {
-    "title": "Densidad del campo"
+    "title": "Densidad del campo",
+    "arrowsNote": "Las flechas cerca de las cargas están limitadas, por lo que pueden no coincidir con la fuerza sobre una carga en ese punto."
   },
   "a11y": {
     "electricFieldOfDreams": {
@@ -19,7 +20,7 @@
         "controlArea": "Los controles agregan o quitan cargas, ajustan la dirección y la magnitud del campo externo, ajustan la densidad de las flechas de campo, y reproducen, pausan o avanzan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
         "interactionHint": "Agrega cargas y arrástralas, o ajusta el campo externo, para ver cómo cambia el campo eléctrico."
       },
-      "currentDetails": "Hay {{count}} cargas en el campo. La simulación está {{state}}.",
+      "currentDetails": "{{charges}} {{externalField}} La simulación está {{state}}.",
       "playingLabel": "en marcha",
       "pausedLabel": "en pausa",
       "controls": {
@@ -31,6 +32,9 @@
         "heavyMass": "Masa pesada",
         "addCharge": "Añadir carga",
         "removeCharge": "Quitar carga",
+        "chargeName": "{{charge}} {{number}}, {{mass}}",
+        "chargeNameLightMass": "masa ligera",
+        "chargeNameHeavyMass": "masa pesada",
         "particleHelp": "Arrastra para mover esta carga por la región del campo.",
         "particlePanel": "Controles de partículas",
         "particlePanelHelp": "Elige la carga y la masa, luego añade o quita una carga.",
@@ -43,15 +47,22 @@
         "stepForward": "Avanzar un paso",
         "resetAll": "Restablecer todo"
       },
+      "descriptions": {
+        "noCharges": "No hay cargas en el campo.",
+        "onePositiveCharge": "Hay 1 carga positiva en el campo.",
+        "oneNegativeCharge": "Hay 1 carga negativa en el campo.",
+        "manyCharges": "Hay {{count}} cargas en el campo. Positivas: {{positive}}. Negativas: {{negative}}.",
+        "noExternalField": "No hay campo externo.",
+        "externalField": "El campo externo tiene intensidad {{strength}} y apunta a {{angle}}° en sentido antihorario desde la derecha.",
+        "chargePosition": "{{charge}}: {{x}} % desde la izquierda, {{y}} % desde arriba."
+      },
       "responses": {
-        "chargeCount": "{{count}} cargas en el campo.",
-        "externalFieldUpdated": "Campo externo actualizado.",
         "fieldDensityChanged": "Densidad del campo ajustada a {{density}} flechas por eje."
       }
     }
   },
   "preferences": {
     "title": "Simulación",
-    "fieldLatticeWidth": "Densidad del campo"
+    "fieldLatticeWidth": "Densidad inicial del campo"
   }
 }

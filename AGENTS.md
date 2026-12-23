@@ -36,15 +36,16 @@ The box is a `SYSTEM_WIDTH × SYSTEM_HEIGHT` (300×300) region at `(SYSTEM_MIN_X
 ### Stepping & numerics
 
 - **Fixed timestep with a wall-clock accumulator.** `step(dt)` accumulates real time and runs whole slices of `FRAME_DURATION` (35 ms) each advancing `DT_PER_FRAME` (0.15) model-seconds; `MAX_CATCHUP_STEPS` (5) caps slices/frame so a stutter can't spiral. The Step button calls `stepOnce()` (one slice regardless of play state).
-- **Six laws per slice, in the original order** (`applyLaws`): (1) reset acceleration, (2) bounce off the four walls (N→E→W→S), (3) uniform external field, (4) Coulomb inter-particle force, (5) velocity integration capped at `MAX_VELOCITY` (100), (6) position integration. Plain **explicit Euler**.
+- **Six laws per slice, in the original order** (`applyLaws`): (1) reset acceleration, (2) bounce off the four walls (N→E→W→S), (3) uniform external field, (4) Coulomb inter-particle force, (5) velocity integration capped at `MAX_VELOCITY` (100), (6) position integration, followed by a second wall check so no particle is displayed past a wall (the next slice would make the same correction, so the motion is unchanged). Plain **explicit Euler**.
 - Two different K constants: `COULOMB_K` (100000) drives inter-particle forces; `FIELD_CALC_K` (120000) is used **only** for the arrow-grid field visualization.
 
 ## Accessibility
 
 Follows the shared [OpenLyceum accessibility convention](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
 `ElectricFieldOfDreamsScreenView` registers `ElectricFieldOfDreamsScreenSummaryContent` (live
-current-details: charge count + play state) via the `screenSummaryContent` super-option, and
-orders the PDOM through a wrapper `Node`. A11y strings live under the top-level `a11y` key in each
+current-details: charge count and signs + external field + play state) via the `screenSummaryContent` super-option, and
+orders the PDOM through a wrapper `Node`. `view/fieldDescriptions.ts` builds the charge, external-field
+and position text shared by the summary and the context responses. A11y strings live under the top-level `a11y` key in each
 locale JSON, via `StringManager.getElectricFieldOfDreamsA11yStrings()`.
 
 ## Compliance carve-outs
@@ -74,6 +75,7 @@ Run `npm test`. CI runs the suite when a `test` script is present.
 Several quirks are carried over **verbatim** from the PhET source — keep them unless porting fidelity changes:
 
 - **Dragged particles** are excluded from integration (the original detached them) but still act as Coulomb sources on the others.
+- **Per-charge arrow cap**: `ChargeFieldCalculator` caps each charge's contribution before summing, so arrows near charges can disagree with the force. An on-screen note (`fieldDensity.arrowsNote`) says so; remove it if the cap changes.
 - **East-wall bounce** applies `vx = -|vx| - inset` — an intentional asymmetry from `FourBoundsPropagator`.
 - `coulombForce` uses `direction = source − target` combined with a **negative** magnitude (`-COULOMB_K·q₁q₂ / r³`), so like charges repel / opposite attract; non-finite results are guarded to a zero vector.
 - Object pools from the Backbone original are dropped — axon change notification via immutable vectors replaces them.

@@ -61,6 +61,12 @@ const ElectricFieldOfDreamsColors = {
     projector: BLACK,
   }),
 
+  // The +/- signs on the pale Add and Remove buttons, which need a dark symbol in both profiles.
+  actionButtonSymbolProperty: new ProfileColorProperty(ElectricFieldOfDreamsNamespace, "actionButtonSymbol", {
+    default: BLACK,
+    projector: BLACK,
+  }),
+
   // Electric-field sample arrows (the lattice grid). Lighter on the dark theme so the
   // navy stays visible; the original navy is used in projector mode.
   fieldArrowProperty: new ProfileColorProperty(ElectricFieldOfDreamsNamespace, "fieldArrow", {

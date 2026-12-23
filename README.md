@@ -10,11 +10,11 @@ charged particles in a box and observe Coulomb interactions and an adjustable un
 ## Features
 
 - Add and remove positive or negative particles with selectable mass
-- Drag particles to reposition them; physics pauses while dragging
+- Drag particles to reposition them; a held particle stays put while the others keep moving
 - Uniform external field with draggable direction and magnitude
 - Adjustable field-density slider for the arrow grid visualization
 - Play / pause / step and Reset All controls
-- English and French UI, projector color profile, and PWA support
+- English, French and Spanish UI, projector color profile, and PWA support
 
 ## Quick Start
 

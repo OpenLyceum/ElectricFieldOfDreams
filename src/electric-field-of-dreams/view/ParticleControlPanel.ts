@@ -136,7 +136,7 @@ export class ParticleControlPanel extends ElectricFieldOfDreamsPanel {
     );
 
     const addButton = new RectangularPushButton({
-      content: new PlusNode({ size: ACTION_GLYPH_SIZE, fill: ElectricFieldOfDreamsColors.particleSymbolProperty }),
+      content: new PlusNode({ size: ACTION_GLYPH_SIZE, fill: ElectricFieldOfDreamsColors.actionButtonSymbolProperty }),
       size: ACTION_BUTTON_SIZE,
       baseColor: ElectricFieldOfDreamsColors.positiveButtonColorProperty,
       accessibleName: a11y.controls.addChargeStringProperty,
@@ -147,7 +147,7 @@ export class ParticleControlPanel extends ElectricFieldOfDreamsPanel {
       },
     });
     const removeButton = new RectangularPushButton({
-      content: new MinusNode({ size: ACTION_GLYPH_SIZE, fill: ElectricFieldOfDreamsColors.particleSymbolProperty }),
+      content: new MinusNode({ size: ACTION_GLYPH_SIZE, fill: ElectricFieldOfDreamsColors.actionButtonSymbolProperty }),
       size: ACTION_BUTTON_SIZE,
       baseColor: ElectricFieldOfDreamsColors.negativeButtonColorProperty,
       accessibleName: a11y.controls.removeChargeStringProperty,

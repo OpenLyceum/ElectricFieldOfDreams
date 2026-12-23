@@ -28,9 +28,13 @@ export class Particle {
   public readonly charge: number;
   public readonly mass: number;
 
-  public constructor(charge: number, mass: number, position: Vector2) {
+  /** 1-based position in the order of addition, used to name the charge. */
+  public readonly number: number;
+
+  public constructor(charge: number, mass: number, position: Vector2, number: number) {
     this.charge = charge;
     this.mass = mass;
+    this.number = number;
     this.positionProperty = new Vector2Property(position);
   }
 

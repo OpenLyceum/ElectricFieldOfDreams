@@ -2,6 +2,7 @@ import { Vector2 } from "scenerystack/dot";
 import { afterEach, describe, expect, it } from "vitest";
 import Constants from "../../../src/ElectricFieldOfDreamsConstants.js";
 import { ElectricFieldOfDreamsModel } from "../../../src/electric-field-of-dreams/model/ElectricFieldOfDreamsModel.js";
+import type { Particle } from "../../../src/electric-field-of-dreams/model/Particle.js";
 import { ElectricFieldOfDreamsPreferencesModel } from "../../../src/preferences/ElectricFieldOfDreamsPreferencesModel.js";
 
 describe("ElectricFieldOfDreamsModel", () => {
@@ -61,5 +62,127 @@ describe("ElectricFieldOfDreamsModel", () => {
     expect(particle.acceleration.x).toBeCloseTo(fieldStrength, 4);
     expect(particle.acceleration.y).toBeCloseTo(0, 4);
     expect(particle.velocity.x).toBeCloseTo(fieldStrength * Constants.DT_PER_FRAME, 3);
+  });
+
+  function addAt(x: number, y: number, charge = 1, mass = 1): Particle {
+    const particle = model.addParticle(charge, mass);
+    particle.setPositionXY(x, y);
+    return particle;
+  }
+
+  it("applies equal and opposite k q1 q2 / r^2 forces, repelling like charges", () => {
+    model = new ElectricFieldOfDreamsModel();
+    const left = addAt(150, 200);
+    const right = addAt(250, 200);
+    model.stepOnce();
+    expect(right.acceleration.x).toBeCloseTo(Constants.COULOMB_K / 100 ** 2, 6);
+    expect(right.acceleration.y).toBeCloseTo(0, 6);
+    expect(left.acceleration.x).toBeCloseTo(-right.acceleration.x, 6);
+  });
+
+  it("attracts opposite charges and accelerates a heavy one less", () => {
+    model = new ElectricFieldOfDreamsModel();
+    const light = addAt(150, 200);
+    const heavy = addAt(250, 200, -1, Constants.HEAVY_MASS);
+    model.stepOnce();
+    expect(light.acceleration.x).toBeGreaterThan(0);
+    expect(heavy.acceleration.x).toBeCloseTo(-light.acceleration.x / Constants.HEAVY_MASS, 6);
+  });
+
+  it("gives coincident charges no force", () => {
+    model = new ElectricFieldOfDreamsModel();
+    const a = addAt(200, 200);
+    const b = addAt(200, 200);
+    model.stepOnce();
+    expect(a.position.equals(new Vector2(200, 200))).toBe(true);
+    expect(b.position.equals(new Vector2(200, 200))).toBe(true);
+  });
+
+  it("caps the speed", () => {
+    model = new ElectricFieldOfDreamsModel();
+    model.externalFieldProperty.value = new Vector2(5000, 0);
+    const particle = addAt(200, 200);
+    model.stepOnce();
+    expect(particle.velocity.magnitude).toBeCloseTo(Constants.MAX_VELOCITY, 6);
+  });
+
+  it.each([
+    ["top", new Vector2(200, 51), new Vector2(0, -100)],
+    ["right", new Vector2(349, 200), new Vector2(100, 0)],
+    ["bottom", new Vector2(200, 349), new Vector2(0, 100)],
+    ["left", new Vector2(51, 200), new Vector2(-100, 0)],
+  ])("turns a fast charge back at the %s wall without displaying it outside", (_wall, position, velocity) => {
+    model = new ElectricFieldOfDreamsModel();
+    const particle = addAt(position.x, position.y);
+    particle.setVelocity(velocity);
+    model.stepOnce();
+    expect(model.bounds.containsPoint(particle.position)).toBe(true);
+    expect(particle.velocity.dot(velocity)).toBeLessThan(0);
+  });
+
+  it("keeps every displayed position inside the box over a long run", () => {
+    model = new ElectricFieldOfDreamsModel();
+    model.externalFieldProperty.value = new Vector2(30, 20);
+    const particles = [addAt(120, 120), addAt(280, 120, -1), addAt(200, 260), addAt(210, 300, -1, 5)];
+    for (let i = 0; i < 1000; i++) {
+      model.stepOnce();
+      expect(particles.every((particle) => model.bounds.containsPoint(particle.position))).toBe(true);
+    }
+  });
+
+  it("holds a dragged charge still while it pushes the others", () => {
+    model = new ElectricFieldOfDreamsModel();
+    const held = addAt(150, 200);
+    const free = addAt(250, 200);
+    held.isDraggingProperty.value = true;
+    model.stepOnce();
+    expect(held.position.equals(new Vector2(150, 200))).toBe(true);
+    expect(free.position.x).toBeGreaterThan(250);
+  });
+
+  it("runs one slice per frame duration, at most five per step", () => {
+    model = new ElectricFieldOfDreamsModel();
+    const particle = addAt(100, 200);
+    particle.setVelocityXY(10, 0);
+    const slice = 10 * Constants.DT_PER_FRAME;
+
+    model.step(Constants.FRAME_DURATION * 0.6);
+    expect(particle.position.x).toBeCloseTo(100, 6);
+    model.step(Constants.FRAME_DURATION * 0.6);
+    expect(particle.position.x).toBeCloseTo(100 + slice, 6);
+
+    model.reset();
+    const other = addAt(100, 200);
+    other.setVelocityXY(10, 0);
+    model.step(10);
+    const slices = (other.position.x - 100) / slice;
+    // Repeated subtraction can leave the last slice a rounding error short.
+    expect(slices).toBeGreaterThan(Constants.MAX_CATCHUP_STEPS - 1.01);
+    expect(slices).toBeLessThan(Constants.MAX_CATCHUP_STEPS + 0.01);
+  });
+
+  it("numbers charges in the order they were added", () => {
+    model = new ElectricFieldOfDreamsModel();
+    model.addParticle(1, 1);
+    model.addParticle(-1, 1);
+    model.removeParticle();
+    expect(model.addParticle(1, 1).number).toBe(2);
+  });
+
+  it("uses the preference as the starting density, which reset restores with everything else", () => {
+    const preferences = new ElectricFieldOfDreamsPreferencesModel();
+    model = new ElectricFieldOfDreamsModel(preferences);
+    preferences.fieldLatticeWidthProperty.value = 12;
+    expect(model.fieldLatticeWidthProperty.value).toBe(12);
+
+    model.fieldLatticeWidthProperty.value = 20;
+    expect(preferences.fieldLatticeWidthProperty.value).toBe(12);
+    model.externalFieldProperty.value = new Vector2(3, 4);
+    model.pause();
+
+    model.reset();
+    expect(model.fieldLatticeWidthProperty.value).toBe(12);
+    expect(model.externalFieldProperty.value.equals(Vector2.ZERO)).toBe(true);
+    expect(model.timer.isPlayingProperty.value).toBe(true);
   });
 });

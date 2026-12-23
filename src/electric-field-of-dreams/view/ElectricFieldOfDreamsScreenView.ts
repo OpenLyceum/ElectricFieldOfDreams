@@ -11,7 +11,7 @@ import { DerivedProperty } from "scenerystack/axon";
 import { Dimension2, roundSymmetric, Vector2 } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
-import { HBox, Node } from "scenerystack/scenery";
+import { HBox, Node, RichText } from "scenerystack/scenery";
 import { NumberControl, PhetFont, PlayPauseButton, ResetAllButton, StepForwardButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import type { Panel } from "scenerystack/sun";
@@ -28,6 +28,7 @@ import { BoundsNode } from "./BoundsNode.js";
 import { ElectricFieldOfDreamsScreenSummaryContent } from "./ElectricFieldOfDreamsScreenSummaryContent.js";
 import { ExternalFieldControlPanel } from "./ExternalFieldControlPanel.js";
 import { FieldGridNode } from "./FieldGridNode.js";
+import { describeCharges } from "./fieldDescriptions.js";
 import { ParticleControlPanel } from "./ParticleControlPanel.js";
 import { ParticleNode } from "./ParticleNode.js";
 
@@ -38,6 +39,10 @@ const MARGIN = 14;
 
 // Pixel height reserved at the bottom for the play/step controls.
 const BOTTOM_CONTROLS_HEIGHT = 70;
+
+// The note about capped arrows, to the right of the play/step controls.
+const ARROWS_NOTE_FONT_SIZE = 13;
+const ARROWS_NOTE_WIDTH = 300;
 
 export class ElectricFieldOfDreamsScreenView extends ScreenView {
   private readonly fieldGridNode: FieldGridNode;
@@ -87,8 +92,8 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
     const externalFieldControlPanel = new ExternalFieldControlPanel(model, modelViewTransform);
 
     // ── Play-area nodes ──────────────────────────────────────────────────────
-    const arrowMargin = modelViewTransform.modelToViewDeltaX(Constants.MAX_ARROW_LENGTH);
-    const fieldCanvasBounds = modelViewTransform.modelToViewBounds(model.bounds).dilated(arrowMargin);
+    // The grid is clipped at the wall, so long arrows never run over the controls.
+    const fieldCanvasBounds = modelViewTransform.modelToViewBounds(model.bounds.dilated(Constants.PARTICLE_RADIUS));
     const fieldGridNode = new FieldGridNode(model, modelViewTransform, fieldCanvasBounds);
     this.fieldGridNode = fieldGridNode;
 
@@ -116,8 +121,8 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
     // ── Bottom play/step controls ────────────────────────────────────────────
     const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
     const chargeCountUtterance = new Utterance();
-    model.particles.lengthProperty.lazyLink((count) => {
-      chargeCountUtterance.alert = StringUtils.fillIn(a11y.responses.chargeCountStringProperty.value, { count });
+    model.particles.lengthProperty.lazyLink(() => {
+      chargeCountUtterance.alert = describeCharges(model.particles);
       this.addAccessibleContextResponse(chargeCountUtterance);
     });
     const playPauseButton = new PlayPauseButton(model.timer.isPlayingProperty, {
@@ -161,6 +166,20 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
     playbackControls.centerX = playAreaCenterX;
     playbackControls.bottom = layoutBounds.maxY - MARGIN;
 
+    // Tells students why an arrow close to a charge can disagree with the charges' motion.
+    const arrowsNoteStringProperty = StringManager.getInstance().getFieldDensityStrings().arrowsNoteStringProperty;
+    const arrowsNote = new RichText(arrowsNoteStringProperty, {
+      font: new PhetFont(ARROWS_NOTE_FONT_SIZE),
+      fill: ElectricFieldOfDreamsColors.foregroundColorProperty,
+      lineWrap: ARROWS_NOTE_WIDTH,
+      maxHeight: BOTTOM_CONTROLS_HEIGHT,
+      accessibleParagraph: arrowsNoteStringProperty,
+    });
+    arrowsNote.localBoundsProperty.link(() => {
+      arrowsNote.left = playbackControls.right + 2 * MARGIN;
+      arrowsNote.centerY = playbackControls.centerY;
+    });
+
     this.children = [
       fieldGridNode,
       particleLayer,
@@ -169,6 +188,7 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
       externalFieldControlPanel,
       fieldDensityPanel,
       playbackControls,
+      arrowsNote,
       resetAllButton,
     ];
 
@@ -180,6 +200,7 @@ export class ElectricFieldOfDreamsScreenView extends ScreenView {
       new Node({
         pdomOrder: [
           particleLayer,
+          arrowsNote,
           particleControlPanel,
           externalFieldControlPanel,
           fieldDensityPanel,

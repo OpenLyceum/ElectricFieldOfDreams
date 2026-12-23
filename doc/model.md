@@ -47,12 +47,13 @@ where **r** now points to the sample. Each contribution is capped separately at 
 25 before summation. A charge exactly on the sample contributes zero there. The
 external field is added after summation. Small arrows appear as dots. The different
 constant and per-source cap mean that even the drawn direction can differ from the
-force direction on a positive test charge.
+force direction on a positive test charge; a note below the box says so. Arrows are
+clipped at the wall.
 
 ## Simplifications and assumptions
 
 The motion is planar. There are no collisions between the drawn disks, magnetic forces,
-radiation or drag. Wall crossings are detected at the next step. The normal velocity
+radiation or drag. Wall crossings are corrected at the end of each step. The normal velocity
 turns inward with unchanged magnitude except at the right wall, which adds 1.2 to
 the inward speed before further acceleration and limiting. Neither this rule nor
 the speed cap conserves energy.

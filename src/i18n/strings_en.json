@@ -10,7 +10,8 @@
     "title": "External Field"
   },
   "fieldDensity": {
-    "title": "Field Density"
+    "title": "Field Density",
+    "arrowsNote": "Arrows near charges are capped, so they may not match the force on a charge there."
   },
   "a11y": {
     "electricFieldOfDreams": {
@@ -19,7 +20,7 @@
         "controlArea": "The controls add or remove charges, set the external field's direction and magnitude, adjust the field-arrow density, and play, pause, or step the simulation. A Reset All button returns the simulation to its starting state.",
         "interactionHint": "Add charges and drag them around, or adjust the external field, to see how the electric field changes."
       },
-      "currentDetails": "There are {{count}} charges in the field. The simulation is {{state}}.",
+      "currentDetails": "{{charges}} {{externalField}} The simulation is {{state}}.",
       "playingLabel": "playing",
       "pausedLabel": "paused",
       "controls": {
@@ -31,6 +32,9 @@
         "heavyMass": "Heavy mass",
         "addCharge": "Add charge",
         "removeCharge": "Remove charge",
+        "chargeName": "{{charge}} {{number}}, {{mass}}",
+        "chargeNameLightMass": "light mass",
+        "chargeNameHeavyMass": "heavy mass",
         "particleHelp": "Drag to move this charge around the field region.",
         "particlePanel": "Particle controls",
         "particlePanelHelp": "Choose charge and mass, then add or remove a charge.",
@@ -43,15 +47,22 @@
         "stepForward": "Step forward",
         "resetAll": "Reset All"
       },
+      "descriptions": {
+        "noCharges": "There are no charges in the field.",
+        "onePositiveCharge": "There is 1 positive charge in the field.",
+        "oneNegativeCharge": "There is 1 negative charge in the field.",
+        "manyCharges": "There are {{count}} charges in the field. Positive: {{positive}}. Negative: {{negative}}.",
+        "noExternalField": "There is no external field.",
+        "externalField": "The external field has strength {{strength}} and points {{angle}}° counterclockwise from right.",
+        "chargePosition": "{{charge}}: {{x}}% from the left, {{y}}% from the top."
+      },
       "responses": {
-        "chargeCount": "{{count}} charges in the field.",
-        "externalFieldUpdated": "External field updated.",
         "fieldDensityChanged": "Field density set to {{density}} arrows per axis."
       }
     }
   },
   "preferences": {
     "title": "Simulation",
-    "fieldLatticeWidth": "Field Density"
+    "fieldLatticeWidth": "Starting Field Density"
   }
 }

@@ -6,16 +6,19 @@
  * and repositions it, clamped to the play-area bounds. Ported from `views/particle.js`.
  */
 
+import { PatternStringProperty } from "scenerystack/axon";
 import { Dimension2, Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, RichDragListener } from "scenerystack/scenery";
 import { MinusNode, PlusNode } from "scenerystack/scenery-phet";
+import { Utterance } from "scenerystack/utterance-queue";
 import ElectricFieldOfDreamsColors from "../../ElectricFieldOfDreamsColors.js";
 import Constants from "../../ElectricFieldOfDreamsConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { ElectricFieldOfDreamsModel } from "../model/ElectricFieldOfDreamsModel.js";
 import type { Particle } from "../model/Particle.js";
+import { describeChargePosition } from "./fieldDescriptions.js";
 
 /** Plus/minus glyph size as fractions of the particle radius. */
 const SYMBOL_LENGTH_FACTOR = 1.2;
@@ -26,18 +29,29 @@ const STROKE_WIDTH = 3;
 
 export class ParticleNode extends Node {
   public readonly particle: Particle;
+  private readonly nameProperty: PatternStringProperty<Record<string, unknown>>;
 
   public constructor(particle: Particle, model: ElectricFieldOfDreamsModel, modelViewTransform: ModelViewTransform2) {
     const a11y = StringManager.getInstance().getElectricFieldOfDreamsA11yStrings();
+    // Numbered, with sign and mass, so that charges can be told apart.
+    const nameProperty = new PatternStringProperty(a11y.controls.chargeNameStringProperty, {
+      charge:
+        particle.charge >= 0 ? a11y.controls.positiveChargeStringProperty : a11y.controls.negativeChargeStringProperty,
+      number: particle.number,
+      mass:
+        particle.mass > Constants.DEFAULT_MASS
+          ? a11y.controls.chargeNameHeavyMassStringProperty
+          : a11y.controls.chargeNameLightMassStringProperty,
+    });
     super({
       cursor: "pointer",
       tagName: "div",
       focusable: true,
-      accessibleName:
-        particle.charge >= 0 ? a11y.controls.positiveChargeStringProperty : a11y.controls.negativeChargeStringProperty,
+      accessibleName: nameProperty,
       accessibleHelpText: a11y.controls.particleHelpStringProperty,
     });
     this.particle = particle;
+    this.nameProperty = nameProperty;
 
     const radius = modelViewTransform.modelToViewDeltaX(Constants.PARTICLE_RADIUS);
 
@@ -71,8 +85,11 @@ export class ParticleNode extends Node {
     const startDrag = (): void => {
       particle.isDraggingProperty.value = true;
     };
+    const positionUtterance = new Utterance();
     const endDrag = (): void => {
       particle.isDraggingProperty.value = false;
+      positionUtterance.alert = describeChargePosition(nameProperty.value, particle, model);
+      this.addAccessibleContextResponse(positionUtterance);
     };
 
     // Idiomatic positionProperty + transform; mapPosition clamps to the play area
@@ -100,5 +117,11 @@ export class ParticleNode extends Node {
       circle.dispose();
       symbol.dispose();
     });
+  }
+
+  public override dispose(): void {
+    super.dispose();
+    // The accessible name uses this Property until the Node itself is disposed.
+    this.nameProperty.dispose();
   }
 }
