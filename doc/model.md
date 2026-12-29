@@ -42,22 +42,22 @@ It still acts as a source for the moving particles.
 
 ## Reading the arrows
 
-For each lattice centre, the contribution from a charge is 120000 q **r** / |**r**|³,
-where **r** now points to the sample. Each contribution is capped separately at length
-25 before summation. A charge exactly on the sample contributes zero there. The
-external field is added after summation. Small arrows appear as dots. The different
-constant and per-source cap mean that even the drawn direction can differ from the
-force direction on a positive test charge; a note below the box says so. Arrows are
-clipped at the wall.
+For each lattice centre, the contribution from a charge is 100000 q **r** / |**r**|³,
+where **r** now points to the sample. A charge exactly on the sample contributes zero there. The
+external field is added to the sum, so an arrow has the direction of the force on a
+positive test charge. Only its length is limited, to 25 plus the external field's
+magnitude: close to a charge, compare arrow directions, not lengths. Small arrows
+appear as dots. Arrows are clipped at the wall.
 
 ## Simplifications and assumptions
 
 The motion is planar. There are no collisions between the drawn disks, magnetic forces,
 radiation or drag. Wall crossings are corrected at the end of each step. The normal velocity
-turns inward with unchanged magnitude except at the right wall, which adds 1.2 to
-the inward speed before further acceleration and limiting. Neither this rule nor
-the speed cap conserves energy.
+turns inward with unchanged magnitude at all four walls. The speed cap does not
+conserve energy.
 
 ## References
 
-- PhET Interactive Simulations, [Electric Field of Dreams](https://phet.colorado.edu/en/simulations/electric-field-of-dreams), for the sequence of motion rules and display constants.
+- PhET Interactive Simulations, [Electric Field of Dreams](https://phet.colorado.edu/en/simulations/electric-field-of-dreams), for the sequence of motion rules. Unlike the original, this version does not cap each
+  charge's field separately, uses one Coulomb constant for forces and arrows, and adds no
+  speed at the right wall.

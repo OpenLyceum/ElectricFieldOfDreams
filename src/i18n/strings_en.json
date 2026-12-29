@@ -10,8 +10,7 @@
     "title": "External Field"
   },
   "fieldDensity": {
-    "title": "Field Density",
-    "arrowsNote": "Arrows near charges are capped, so they may not match the force on a charge there."
+    "title": "Field Density"
   },
   "a11y": {
     "electricFieldOfDreams": {

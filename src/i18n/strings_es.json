@@ -10,8 +10,7 @@
     "title": "Campo externo"
   },
   "fieldDensity": {
-    "title": "Densidad del campo",
-    "arrowsNote": "Las flechas cerca de las cargas están limitadas, por lo que pueden no coincidir con la fuerza sobre una carga en ese punto."
+    "title": "Densidad del campo"
   },
   "a11y": {
     "electricFieldOfDreams": {

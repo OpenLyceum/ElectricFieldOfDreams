@@ -1,8 +1,7 @@
 /**
  * ElectricFieldOfDreamsConstants.ts
  *
- * All tunable model and view constants, ported verbatim from the original sim's
- * `constants.js` so the physics behaves identically. Lengths are in the original's
+ * All tunable model and view constants, ported from the original sim's `constants.js`. Lengths are in the original's
  * arbitrary model units; the model-view transform scales them to view pixels.
  */
 
@@ -27,11 +26,10 @@ const ElectricFieldOfDreamsConstants = {
   // Number of arrows along each axis of the field-visualization grid.
   DISCRETENESS_RANGE: new Range(1, 30),
   DISCRETENESS_DEFAULT: 6,
-  MAX_ARROW_LENGTH: 25, // model-unit cap on a field-sample arrow's length
+  MAX_ARROW_LENGTH: 25, // longest arrow with no external field, model units
 
   // ── Forces ──────────────────────────────────────────────────────────────────
-  COULOMB_K: 100000, // Coulomb constant used for inter-particle forces
-  FIELD_CALC_K: 120000, // larger constant used only for the field visualization
+  COULOMB_K: 100000, // Coulomb constant, for the forces and the field arrows
   MAX_VELOCITY: 100, // speed cap applied each step (model units / s)
   WALL_BOUNCE_INSET: 1.2, // how far inside a wall a bounced particle is placed
 

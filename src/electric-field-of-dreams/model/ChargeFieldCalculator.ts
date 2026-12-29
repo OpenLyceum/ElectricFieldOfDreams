@@ -3,7 +3,8 @@
  *
  * Computes the electric field produced by a set of charged particles at an arbitrary
  * point. Used only for the field-arrow visualization (it does not affect the physics).
- * Ported from the original `charge-field-calculator.js` (a.k.a. ChargeFieldSource).
+ * Based on the original `charge-field-calculator.js` (a.k.a. ChargeFieldSource), without its
+ * cap on each charge's contribution, which could point an arrow away from the force.
  */
 
 import { Vector2 } from "scenerystack/dot";
@@ -12,12 +13,10 @@ import type { Particle } from "./Particle.js";
 export class ChargeFieldCalculator {
   private readonly particles: readonly Particle[];
   private readonly k: number;
-  private readonly max: number;
 
-  public constructor(particles: readonly Particle[], k: number, max: number) {
+  public constructor(particles: readonly Particle[], k: number) {
     this.particles = particles;
     this.k = k;
-    this.max = max;
   }
 
   /** Sum of the field contributions of every particle at (x, y). */
@@ -39,12 +38,6 @@ export class ChargeFieldCalculator {
     }
 
     // E ∝ k·q / r²  in the r̂ direction → here scaled by dist^-3 since r is unnormalized.
-    let scaled = r.timesScalar(dist ** -3 * this.k * q);
-
-    const mag = scaled.magnitude;
-    if (mag > this.max) {
-      scaled = scaled.timesScalar(this.max / mag);
-    }
-    return scaled;
+    return r.timesScalar(dist ** -3 * this.k * q);
   }
 }

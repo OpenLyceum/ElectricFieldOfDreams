@@ -10,8 +10,7 @@
     "title": "Champ externe"
   },
   "fieldDensity": {
-    "title": "Densité du champ",
-    "arrowsNote": "Les flèches près des charges sont plafonnées : elles peuvent ne pas correspondre à la force sur une charge à cet endroit."
+    "title": "Densité du champ"
   },
   "a11y": {
     "electricFieldOfDreams": {

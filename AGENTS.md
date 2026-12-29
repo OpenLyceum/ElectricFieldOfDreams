@@ -37,7 +37,7 @@ The box is a `SYSTEM_WIDTH × SYSTEM_HEIGHT` (300×300) region at `(SYSTEM_MIN_X
 
 - **Fixed timestep with a wall-clock accumulator.** `step(dt)` accumulates real time and runs whole slices of `FRAME_DURATION` (35 ms) each advancing `DT_PER_FRAME` (0.15) model-seconds; `MAX_CATCHUP_STEPS` (5) caps slices/frame so a stutter can't spiral. The Step button calls `stepOnce()` (one slice regardless of play state).
 - **Six laws per slice, in the original order** (`applyLaws`): (1) reset acceleration, (2) bounce off the four walls (N→E→W→S), (3) uniform external field, (4) Coulomb inter-particle force, (5) velocity integration capped at `MAX_VELOCITY` (100), (6) position integration, followed by a second wall check so no particle is displayed past a wall (the next slice would make the same correction, so the motion is unchanged). Plain **explicit Euler**.
-- Two different K constants: `COULOMB_K` (100000) drives inter-particle forces; `FIELD_CALC_K` (120000) is used **only** for the arrow-grid field visualization.
+- `COULOMB_K` (100000) serves both the inter-particle forces and the arrow grid, so each arrow points along the force on a positive charge there.
 
 ## Accessibility
 
@@ -72,11 +72,15 @@ Run `npm test`. CI runs the suite when a `test` script is present.
 
 ### Conventions & deliberate deviations
 
-Several quirks are carried over **verbatim** from the PhET source — keep them unless porting fidelity changes:
+Three PhET behaviours were **dropped on purpose** (decided 2026-12-28) because they taught wrong physics; do not restore them:
+
+- **Per-charge arrow cap.** The original capped each charge's contribution before summing, so an arrow between two like charges could vanish or point against the force. `ChargeFieldCalculator` now sums the true fields and `getFieldArrowAt` caps only the length of the total.
+- **Separate arrow constant.** The original drew arrows with K = 120000 but moved charges with 100000, which skewed directions whenever the external field was on.
+- **East-wall speed gain.** The original's east wall applied `vx = -|vx| - inset`, so an isolated charge sped up at every bounce. All four walls now keep the speed.
+
+Other quirks are carried over **verbatim** from the PhET source — keep them unless porting fidelity changes:
 
 - **Dragged particles** are excluded from integration (the original detached them) but still act as Coulomb sources on the others.
-- **Per-charge arrow cap**: `ChargeFieldCalculator` caps each charge's contribution before summing, so arrows near charges can disagree with the force. An on-screen note (`fieldDensity.arrowsNote`) says so; remove it if the cap changes.
-- **East-wall bounce** applies `vx = -|vx| - inset` — an intentional asymmetry from `FourBoundsPropagator`.
 - `coulombForce` uses `direction = source − target` combined with a **negative** magnitude (`-COULOMB_K·q₁q₂ / r³`), so like charges repel / opposite attract; non-finite results are guarded to a zero vector.
 - Object pools from the Backbone original are dropped — axon change notification via immutable vectors replaces them.
 - Field arrows are recomputed from `getFieldAt(x, y)` (charges' field + external field) over a `fieldLatticeWidth²` grid; raising the density slider increases per-frame sampling cost.

@@ -7,8 +7,7 @@
  * so the whole grid is painted in immediate mode each frame, matching the original
  * PIXI Graphics approach and staying fast even at the maximum density (30 × 30).
  *
- * Arrows are clipped to the canvas bounds, because neither the summed field nor the
- * external field is limited to MAX_ARROW_LENGTH.
+ * Arrows are clipped to the canvas bounds, because one near an edge can reach past it.
  *
  * Ported from `views/electric-field.js`.
  */
@@ -82,7 +81,7 @@ export class FieldGridNode extends CanvasNode {
     for (let i = 0; i < n; i++) {
       let oy = y + yStep / 2;
       for (let j = 0; j < n; j++) {
-        const field = model.getFieldAt(mvt.viewToModelX(ox), mvt.viewToModelY(oy));
+        const field = model.getFieldArrowAt(mvt.viewToModelX(ox), mvt.viewToModelY(oy));
         const tx = mvt.modelToViewDeltaX(field.x);
         const ty = mvt.modelToViewDeltaY(field.y);
 

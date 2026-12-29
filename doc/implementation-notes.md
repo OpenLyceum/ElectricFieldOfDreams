@@ -14,8 +14,8 @@ as well as the model.
 
 - Preserve the order in `applyLaws`. Clear acceleration, reflect centres outside the box
   (north, east, west, south), add external then Coulomb accelerations, cap the updated
-  velocity and use it to advance position. The east branch sets vx = −|vx| − 1.2. All
-  branches move the centre 1.2 units inside. The visible particle radius plays no role.
+  velocity and use it to advance position. All branches reverse the
+  normal velocity without changing the speed and move the centre 1.2 units inside. The visible particle radius plays no role.
   Walls are checked again after the move so that no particle is displayed outside the box.
 - Only active particles integrate. Keep the full source array for the pair sum, including
   held particles. `coulombForce` uses source minus target, hence the leading minus sign.
@@ -23,8 +23,8 @@ as well as the model.
 - A 35 ms wall-clock slice advances 0.15 model seconds. Accumulated time is capped
   at five slices. `stepOnce()` applies the laws directly without consuming a slice or
   advancing the timer.
-- `ChargeFieldCalculator` clips each source before superposition. Reusing this routine
-  for dynamics would change close encounters. `FieldGridNode` samples cell centres
+- `ChargeFieldCalculator` sums the true field of every source; `getFieldArrowAt` then
+  caps the length of the total. Never cap the sources: it changes arrow directions. `FieldGridNode` samples cell centres
   in the y-down transform, drawing a dot when both absolute view components are below
   4 pixels. Sampling cost scales with particle count times lattice width squared.
 - `fieldLatticeWidth` accepts an integer from 1 to 30 (default 6). The preference is a

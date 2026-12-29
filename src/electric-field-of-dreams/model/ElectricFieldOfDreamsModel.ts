@@ -49,11 +49,7 @@ export class ElectricFieldOfDreamsModel implements TModel {
   public readonly center = new Vector2(this.minX + this.width / 2, this.minY + this.height / 2);
   public readonly bounds = new Bounds2(this.minX, this.minY, this.minX + this.width, this.minY + this.height);
 
-  private readonly fieldCalculator = new ChargeFieldCalculator(
-    this.particles,
-    Constants.FIELD_CALC_K,
-    Constants.MAX_ARROW_LENGTH,
-  );
+  private readonly fieldCalculator = new ChargeFieldCalculator(this.particles, Constants.COULOMB_K);
 
   private timeAccumulator = 0;
 
@@ -118,8 +114,8 @@ export class ElectricFieldOfDreamsModel implements TModel {
 
   // ── Law 2: bounce off the four walls ──────────────────────────────────────────
   // Replicates the N → E → W → S order and per-wall reflection of the original's
-  // FourBoundsPropagator. The east wall's velocity tweak (vx = -|vx| - inset) is an
-  // intentional quirk carried over verbatim from the source.
+  // FourBoundsPropagator, except that the original's east wall also added `inset` to the
+  // speed. Here every wall keeps the speed, so an isolated charge never speeds up by itself.
   private bounceOffWalls(p: Particle): void {
     const inset = Constants.WALL_BOUNCE_INSET;
     const yMin = this.minY;
@@ -135,7 +131,7 @@ export class ElectricFieldOfDreamsModel implements TModel {
     }
     // East (right)
     if (p.position.x > xMax) {
-      p.setVelocityXY(-Math.abs(p.velocity.x) - inset, p.velocity.y);
+      p.setVelocityXY(-Math.abs(p.velocity.x), p.velocity.y);
       p.setPositionXY(xMax - inset, p.position.y);
       p.setAccelerationXY(0, 0);
     }
@@ -223,6 +219,18 @@ export class ElectricFieldOfDreamsModel implements TModel {
   /** Total field at (x, y): the charges' field plus the uniform external field. */
   public getFieldAt(x: number, y: number): Vector2 {
     return this.fieldCalculator.getFieldAt(x, y).plus(this.externalFieldProperty.value);
+  }
+
+  /**
+   * The arrow drawn for the field at (x, y): the true direction, with the length capped so that
+   * arrows beside a charge do not cover the box. The cap grows with the external field, so the
+   * arrows still show how strong that is.
+   */
+  public getFieldArrowAt(x: number, y: number): Vector2 {
+    const field = this.getFieldAt(x, y);
+    const maxLength = Constants.MAX_ARROW_LENGTH + this.externalFieldProperty.value.magnitude;
+    const length = field.magnitude;
+    return length > maxLength ? field.timesScalar(maxLength / length) : field;
   }
 
   // ── Controls ────────────────────────────────────────────────────────────────

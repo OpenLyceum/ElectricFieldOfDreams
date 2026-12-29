@@ -120,6 +120,47 @@ describe("ElectricFieldOfDreamsModel", () => {
     expect(particle.velocity.dot(velocity)).toBeLessThan(0);
   });
 
+  it.each([
+    ["top", new Vector2(200, 51), new Vector2(3, -40)],
+    ["right", new Vector2(349, 200), new Vector2(40, 3)],
+    ["bottom", new Vector2(200, 349), new Vector2(3, 40)],
+    ["left", new Vector2(51, 200), new Vector2(-40, 3)],
+  ])("keeps the speed of an isolated charge that bounces off the %s wall", (_wall, position, velocity) => {
+    model = new ElectricFieldOfDreamsModel();
+    const particle = addAt(position.x, position.y);
+    particle.setVelocity(velocity);
+    model.stepOnce();
+    expect(particle.velocity.dot(velocity)).toBeLessThan(0);
+    expect(particle.velocity.magnitude).toBeCloseTo(velocity.magnitude, 10);
+  });
+
+  it("draws each arrow along the force on a positive charge there, with a capped length", () => {
+    model = new ElectricFieldOfDreamsModel();
+    addAt(180, 200);
+    addAt(260, 200);
+    for (const external of [new Vector2(0, 0), new Vector2(-30, 20)]) {
+      model.externalFieldProperty.value = external;
+      const arrow = model.getFieldArrowAt(200, 210);
+      expect(arrow.magnitude).toBeCloseTo(Constants.MAX_ARROW_LENGTH + external.magnitude, 6);
+      const probe = addAt(200, 210);
+      probe.isDraggingProperty.value = false;
+      model.stepOnce();
+      expect(Math.abs(arrow.angle - probe.acceleration.angle)).toBeLessThan(1e-9);
+      model.removeParticle();
+      for (const [i, x] of [180, 260].entries()) {
+        const charge = model.particles.get(i);
+        charge.setPositionXY(x, 200);
+        charge.setVelocity(new Vector2(0, 0));
+      }
+    }
+  });
+
+  it("leaves arrows far from the charges at the field's own length", () => {
+    model = new ElectricFieldOfDreamsModel();
+    addAt(100, 200);
+    expect(model.getFieldArrowAt(300, 200).x).toBeCloseTo(Constants.COULOMB_K / 200 ** 2, 6);
+  });
+
   it("keeps every displayed position inside the box over a long run", () => {
     model = new ElectricFieldOfDreamsModel();
     model.externalFieldProperty.value = new Vector2(30, 20);
